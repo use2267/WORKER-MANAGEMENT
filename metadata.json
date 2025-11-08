@@ -1,0 +1,5 @@
+{
+  "name": "FINAL APP AL-JANNAT Factory Management",
+  "description": "A comprehensive, offline-first PWA (Progressive Web App) for AL-JANNAT EMBROIDERY COMPANY. Manage workers, attendance, and payroll. 'Install' the app by adding it to your phone's home screen for a native-app experience. All data is stored locally.",
+  "requestFramePermissions": []
+}

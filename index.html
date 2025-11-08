@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-JANNAT Factory Management</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Al-Jannat">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/recharts/umd/Recharts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* Indigo Theme (Default) */
+        :root, .theme-indigo {
+            --color-primary: #4f46e5;
+            --color-secondary: #64748b;
+            --color-accent: #0ea5e9;
+            --color-success: #22c55e;
+            --color-danger: #ef4444;
+            --color-warning: #f59e0b;
+            --color-content-light: #ffffff;
+            --color-content-dark: #1f2937;
+            --color-background-light: #f9fafb;
+            --color-background-dark: #111827;
+        }
+        /* Forest Theme */
+        .theme-forest {
+            --color-primary: #16a34a;
+            --color-secondary: #78716c;
+            --color-accent: #ca8a04;
+            --color-success: #22c55e;
+            --color-danger: #ef4444;
+            --color-warning: #f59e0b;
+            --color-content-light: #ffffff;
+            --color-content-dark: #292524;
+            --color-background-light: #f5f5f4;
+            --color-background-dark: #1c1917;
+        }
+        /* Ocean Theme */
+        .theme-ocean {
+            --color-primary: #0891b2;
+            --color-secondary: #a1a1aa;
+            --color-accent: #60a5fa;
+            --color-success: #4ade80;
+            --color-danger: #fb7185;
+            --color-warning: #facc15;
+            --color-content-light: #ffffff;
+            --color-content-dark: #27272a;
+            --color-background-light: #f4f4f5;
+            --color-background-dark: #18181b;
+        }
+        /* Sunset Theme */
+        .theme-sunset {
+            --color-primary: #f97316;
+            --color-secondary: #7e22ce;
+            --color-accent: #ec4899;
+            --color-success: #22c55e;
+            --color-danger: #ef4444;
+            --color-warning: #eab308;
+            --color-content-light: #ffffff;
+            --color-content-dark: #2e1065;
+            --color-background-light: #fdf2f8;
+            --color-background-dark: #1e1b4b;
+        }
+        /* Crimson Theme */
+        .theme-crimson {
+            --color-primary: #dc2626;
+            --color-secondary: #57534e;
+            --color-accent: #f59e0b;
+            --color-success: #16a34a;
+            --color-danger: #ef4444;
+            --color-warning: #f59e0b;
+            --color-content-light: #ffffff;
+            --color-content-dark: #292524;
+            --color-background-light: #fef2f2;
+            --color-background-dark: #1e1b1b;
+        }
+        /* Amethyst Theme */
+        .theme-amethyst {
+            --color-primary: #7c3aed;
+            --color-secondary: #9ca3af;
+            --color-accent: #ec4899;
+            --color-success: #22c55e;
+            --color-danger: #ef4444;
+            --color-warning: #facc15;
+            --color-content-light: #ffffff;
+            --color-content-dark: #3730a3;
+            --color-background-light: #f5f3ff;
+            --color-background-dark: #1e1b2e;
+        }
+        /* Teal Theme */
+        .theme-teal {
+            --color-primary: #0d9488;
+            --color-secondary: #a1a1aa;
+            --color-accent: #3b82f6;
+            --color-success: #4ade80;
+            --color-danger: #f87171;
+            --color-warning: #facc15;
+            --color-content-light: #ffffff;
+            --color-content-dark: #18181b;
+            --color-background-light: #f0fdfa;
+            --color-background-dark: #132a28;
+        }
+        /* Coffee Theme */
+        .theme-coffee {
+            --color-primary: #78350f;
+            --color-secondary: #a8a29e;
+            --color-accent: #fbbf24;
+            --color-success: #4d7c0f;
+            --color-danger: #b91c1c;
+            --color-warning: #f59e0b;
+            --color-content-light: #ffffff;
+            --color-content-dark: #1c1917;
+            --color-background-light: #fefbf6;
+            --color-background-dark: #292524;
+        }
+        /* Slate Theme */
+        .theme-slate {
+            --color-primary: #475569;
+            --color-secondary: #94a3b8;
+            --color-accent: #60a5fa;
+            --color-success: #22c55e;
+            --color-danger: #ef4444;
+            --color-warning: #f59e0b;
+            --color-content-light: #ffffff;
+            --color-content-dark: #020617;
+            --color-background-light: #f1f5f9;
+            --color-background-dark: #0f172a;
+        }
+        /* Rose Theme */
+        .theme-rose {
+            --color-primary: #e11d48;
+            --color-secondary: #be185d;
+            --color-accent: #f472b6;
+            --color-success: #16a34a;
+            --color-danger: #ef4444;
+            --color-warning: #f97316;
+            --color-content-light: #ffffff;
+            --color-content-dark: #500724;
+            --color-background-light: #fff1f2;
+            --color-background-dark: #2c0b15;
+        }
+        /* Cyber Theme */
+        .theme-cyber {
+            --color-primary: #0891b2;
+            --color-secondary: #db2777;
+            --color-accent: #a3e635;
+            --color-success: #22c55e;
+            --color-danger: #ef4444;
+            --color-warning: #fef08a;
+            --color-content-light: #ffffff;
+            --color-content-dark: #171717;
+            --color-background-light: #f0f9ff;
+            --color-background-dark: #0c0a09;
+        }
+        .icon-neon {
+            filter: drop-shadow(0 0 3px var(--color-primary)) drop-shadow(0 0 8px var(--color-primary));
+        }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              'primary': 'var(--color-primary)',
+              'secondary': 'var(--color-secondary)',
+              'accent': 'var(--color-accent)',
+              'success': 'var(--color-success)',
+              'danger': 'var(--color-danger)',
+              'warning': 'var(--color-warning)',
+              'content-light': 'var(--color-content-light)',
+              'content-dark': 'var(--color-content-dark)',
+              'background-light': 'var(--color-background-light)',
+              'background-dark': 'var(--color-background-dark)',
+            },
+            animation: {
+              fadeIn: 'fadeIn 0.3s ease-in-out',
+              slideIn: 'slideInFromRight 0.4s ease-in-out forwards',
+              slideOut: 'slideOutToRight 0.4s ease-in-out forwards',
+              slideInUp: 'slideInUp 0.3s ease-out forwards',
+              slideOutDown: 'slideOutDown 0.3s ease-in forwards',
+              zoomInPulse: 'zoomInPulse 1.5s ease-in-out forwards',
+              shake: 'shake 0.5s ease-in-out',
+              'text-focus-in': 'text-focus-in 1s cubic-bezier(0.550, 0.085, 0.680, 0.530) both',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideInFromRight: {
+                '0%': { transform: 'translateX(100%)', opacity: '0.5' },
+                '100%': { transform: 'translateX(0)', opacity: '1' },
+              },
+              slideOutToRight: {
+                '0%': { transform: 'translateX(0)', opacity: '1' },
+                '100%': { transform: 'translateX(100%)', opacity: '0.5' },
+              },
+              slideInUp: {
+                '0%': { transform: 'translateY(100%)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              slideOutDown: {
+                '0%': { transform: 'translateY(0)', opacity: '1' },
+                '100%': { transform: 'translateY(100%)', opacity: '0' },
+              },
+              zoomInPulse: {
+                '0%': { transform: 'scale(0.8)', opacity: '0' },
+                '50%': { transform: 'scale(1.05)', opacity: '1' },
+                '100%': { transform: 'scale(1)', opacity: '1' },
+              },
+              shake: {
+                '10%, 90%': { transform: 'translateX(-1px)' },
+                '20%, 80%': { transform: 'translateX(2px)' },
+                '30%, 50%, 70%': { transform: 'translateX(-4px)' },
+                '40%, 60%': { transform: 'translateX(4px)' },
+              },
+              'text-focus-in': {
+                '0%': {
+                  filter: 'blur(12px)',
+                  opacity: '0'
+                },
+                '100%': {
+                  filter: 'blur(0px)',
+                  opacity: '1'
+                }
+              },
+            }
+          }
+        },
+        plugins: [
+            function({ addUtilities }) {
+                addUtilities({
+                    '.no-scrollbar::-webkit-scrollbar': {
+                        'display': 'none'
+                    },
+                    '.no-scrollbar': {
+                        '-ms-overflow-style': 'none',
+                        'scrollbar-width': 'none'
+                    }
+                })
+            }
+        ]
+      }
+    </script>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.1.1",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+        "react/": "https://aistudiocdn.com/react@^19.1.1/",
+        "uuid": "https://aistudiocdn.com/uuid@^13.0.0"
+      }
+    }
+    </script>
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js').then(registration => {
+            console.log('SW registered: ', registration);
+          }).catch(registrationError => {
+            console.log('SW registration failed: ', registrationError);
+          });
+        });
+      }
+    </script>
+</body>
+</html>
+
+
